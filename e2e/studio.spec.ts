@@ -2,7 +2,7 @@ import {expect,test,type Page} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 
 async function open(page:Page){
-  await page.goto('/app/');await page.click('#new-project');await page.click('[data-template="voice"]');
+  await page.goto('/panel/app/');await page.click('#new-project');await page.click('[data-template="voice"]');
 }
 async function downloadText(page:Page,kind:string){
   await page.click('#export');const waiting=page.waitForEvent('download');await page.click(`[data-export="${kind}"]`);

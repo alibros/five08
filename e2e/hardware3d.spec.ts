@@ -31,7 +31,7 @@ function fixture(family:'rotary'|'controls'|'indicators'){
 
 for(const family of ['rotary','controls','indicators'] as const)test(`3D renders the complete ${family} family and exposes every view`,async({page})=>{
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
-  await page.setViewportSize({width:1280,height:900});await page.goto('/app/');
+  await page.setViewportSize({width:1280,height:900});await page.goto('/panel/app/');
   await page.locator('#file-input').setInputFiles({name:'catalog.panel.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture(family)))});
   await expect(page.locator('#project-name')).toHaveValue(`3D ${family}`);
   await page.click('#inspect-3d');await expect(page.locator('#inspection-scene')).toHaveAttribute('data-ready','true');
@@ -62,7 +62,7 @@ for(const family of ['rotary','controls','indicators'] as const)test(`3D renders
 });
 
 test('display and switch preview states are editable and survive reopening 3D',async({page})=>{
-  await page.goto('/app/');await page.click('#new-project');await page.click('[data-template="blank"]');
+  await page.goto('/panel/app/');await page.click('#new-project');await page.click('[data-template="blank"]');
   for(const id of ['toggle-3','button-lit','vu-meter']){
     await page.click(`[data-component="${id}"]`);
     const input=page.locator('#field-value');await expect(input).toBeVisible();

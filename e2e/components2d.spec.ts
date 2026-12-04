@@ -8,7 +8,7 @@ const item=(d:ComponentDefinition,value:number,rotation=0):Item=>({
 });
 
 test('every physical 2D drawing stays within its footprint at all stops and rotations',async({page})=>{
-  await page.goto('/app/');
+  await page.goto('/panel/app/');
   const p=emptyProject(),fixtures=catalog.filter(d=>d.category!=='Graphics').flatMap(d=>[0,.5,1].flatMap(value=>[0,37,90].map(rotation=>({
     id:d.id,value,rotation,width:d.width,height:d.height,body:componentSvg(item(d,value,rotation),d,p,false,'design','preview'),
   }))));
@@ -26,7 +26,7 @@ test('every physical 2D drawing stays within its footprint at all stops and rota
 });
 
 test('catalog thumbnails rasterize independently on light and dark backgrounds',async({page})=>{
-  await page.goto('/app/');
+  await page.goto('/panel/app/');
   const p=emptyProject(),fixtures=catalog.map(d=>({id:d.id,svg:thumbnailSvg(d,p,d.color,96).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')}));
   const failures=await page.evaluate(async fixtures=>{
     const canvas=document.createElement('canvas');canvas.width=canvas.height=96;
@@ -46,7 +46,7 @@ test('catalog thumbnails rasterize independently on light and dark backgrounds',
 });
 
 test('the editor updates every control family without allowing a physical resize',async({page})=>{
-  await page.goto('/app/');await page.click('#new-project');await page.click('[data-template="blank"]');
+  await page.goto('/panel/app/');await page.click('#new-project');await page.click('[data-template="blank"]');
   for(const id of ['encoder-ring','slider-20','toggle-3','slide-switch','button-lit-square','led-ring','seven-seg','oled-096','vu-meter','touch-strip','joystick']){
     await page.click(`[data-component="${id}"]`);
     const value=page.locator('#field-value');await value.fill('0');
@@ -59,7 +59,7 @@ test('the editor updates every control family without allowing a physical resize
 });
 
 for(const width of [1440,1100])test(`picker previews are legible and stable at ${width}px`,async({page})=>{
-  await page.setViewportSize({width,height:900});await page.goto('/app/');
+  await page.setViewportSize({width,height:900});await page.goto('/panel/app/');
   if(await page.locator('.layout').evaluate(el=>el.classList.contains('left-closed')))await page.click('#open-left');
   const card=page.locator('[data-component="knob-medium"]');await card.scrollIntoViewIfNeeded();
   const before=await card.boundingBox();await card.hover();

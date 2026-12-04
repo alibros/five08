@@ -1,0 +1,21 @@
+@import './tokens.css';
+
+/* A view-only HALO for the Five08 front page to show in an iframe. The page is
+   transparent: the host's plate, and its still picture until this is ready,
+   show through around the panel. */
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; font-family: var(--sans); color: var(--ink); }
+.embed-scene { position: fixed; inset: 0; }
+.embed-scene canvas { display: block; opacity: 0; transition: opacity var(--slow) var(--ease); }
+.embed-scene.ready canvas { opacity: 1; }
+.embed-views { position: fixed; left: 12px; bottom: 12px; background: color-mix(in srgb, var(--paper) 86%, transparent); }
+.switcher { display: inline-flex; border: 1px solid var(--rule); }
+.switcher button {
+  height: 27px; padding: 0 11px; cursor: pointer;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--muted); background: transparent; border: 0; border-right: 1px solid var(--rule);
+  transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease), translate var(--press) linear;
+}
+.switcher button:last-child { border-right: 0; }
+.switcher button:hover { color: var(--ink); }
+.switcher button:active { translate: 0 1px; }
+.switcher button.on { color: var(--on-ink); background: var(--ink); }

@@ -21,7 +21,7 @@ for(const width of [1440,1024]){
   test(`toolbar hover stays stable and tooltips follow their buttons at ${width}px`,async({page})=>{
     await page.setViewportSize({width,height:900});
     await page.emulateMedia({colorScheme:width===1440?'light':'dark'});
-    await page.goto('/app/');
+    await page.goto('/panel/app/');
     await page.evaluate(()=>document.fonts.ready);
 
     for(const selector of toolbarControls){
@@ -66,7 +66,7 @@ for(const width of [1440,1024]){
 
 test('toolbar tooltips follow keyboard focus with reduced motion',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('/app/');
+  await page.goto('/panel/app/');
   await page.evaluate(()=>document.fonts.ready);
   await page.locator('#open-palette').focus();
   await page.keyboard.press('Tab');
@@ -81,7 +81,7 @@ test('toolbar tooltips follow keyboard focus with reduced motion',async({page})=
 });
 
 test('canvas toolbar tooltips appear above their controls',async({page})=>{
-  await page.goto('/app/');
+  await page.goto('/panel/app/');
   const button=page.locator('#zoom-fit');
   await button.hover();
   await expect.poll(()=>button.evaluate(el=>getComputedStyle(el,'::after').opacity)).toBe('1');

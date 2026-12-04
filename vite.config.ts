@@ -18,7 +18,11 @@ export default defineConfig({
     __FIVE08_DATE__:JSON.stringify(date),
     __FIVE08_BRAND_REV__:JSON.stringify(brandRevision),
   },
-  build:{rollupOptions:{input:{landing:'index.html',app:'app/index.html'}}},
+  /* Five08 Panel is served at /panel/ on the Five08 site, beside the other
+     tools. It builds into dist/panel so the same output also works when this
+     project is deployed on its own (vercel.json sends / to /panel/). */
+  base:'/panel/',
+  build:{outDir:'dist/panel',emptyOutDir:true,rollupOptions:{input:{landing:'index.html',app:'app/index.html',embed:'embed/index.html'}}},
   // e2e/ belongs to Playwright; Vitest owns the unit tests beside the source.
   test:{include:['src/**/*.test.ts'],environment:'jsdom'},
 });

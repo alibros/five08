@@ -18,7 +18,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'npm run preview -- --port 4173 --strictPort',
-    url: 'http://localhost:4173/app/',
+    url: 'http://localhost:4173/panel/app/',
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
   },

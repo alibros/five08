@@ -23,7 +23,7 @@ async function modelPixels(page:Page){
 for(const viewport of [{width:1440,height:900},{width:2200,height:900},{width:800,height:900},{width:390,height:844},{width:320,height:568}]){
   test(`HALO is framed without covering the copy at ${viewport.width}px`,async({page})=>{
     const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
-    await page.setViewportSize(viewport);await page.goto('/');
+    await page.setViewportSize(viewport);await page.goto('/panel/');
     await expect(page.locator('.showcase-pitch')).toHaveText('1 HP = 5.08 mm');
     await expect(page.locator('.showcase-pitch')).toBeInViewport();
     await expect(page.locator('#showcase-scene')).toHaveAttribute('data-ready','true');
@@ -46,7 +46,7 @@ for(const viewport of [{width:1440,height:900},{width:2200,height:900},{width:80
 
 test('showcase viewpoints and orbit work without trapping page scrolling',async({page})=>{
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.setViewportSize({width:1440,height:900});await page.goto('/');
+  await page.setViewportSize({width:1440,height:900});await page.goto('/panel/');
   await expect(page.locator('#showcase-scene')).toHaveAttribute('data-ready','true');
   await expect.poll(async()=>(await modelPixels(page)).visible).toBeGreaterThan(600);
   let previous=(await modelPixels(page)).hash;
@@ -65,7 +65,7 @@ test('showcase viewpoints and orbit work without trapping page scrolling',async(
 });
 
 test('the edited example stays in sync with the 3D scene and opens at physical size',async({page})=>{
-  await page.goto('/');await expect(page.locator('#showcase-scene')).toHaveAttribute('data-ready','true');
+  await page.goto('/panel/');await expect(page.locator('#showcase-scene')).toHaveAttribute('data-ready','true');
   await expect.poll(async()=>(await modelPixels(page)).visible).toBeGreaterThan(600);
   const before=(await modelPixels(page)).hash;
   await page.click('[data-finish="powder-white"]');
@@ -95,7 +95,7 @@ test('without WebGL the real render and editable example remain available',async
       return original.apply(this,[type,...args] as Parameters<typeof original>);
     } as typeof original;
   });
-  await page.goto('/');await expect(page.locator('#showcase-error')).toBeVisible();
+  await page.goto('/panel/');await expect(page.locator('#showcase-error')).toBeVisible();
   const poster=page.locator('.showcase-poster');await expect(poster).toBeVisible();
   await expect.poll(()=>poster.evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBe(1000);
   await expect(page.locator('[data-hero-view="front"]')).toBeDisabled();
@@ -106,19 +106,19 @@ test('without WebGL the real render and editable example remain available',async
 
 test('the example reports unavailable storage without navigating away',async({page})=>{
   await page.addInitScript(()=>{Storage.prototype.setItem=()=>{throw new DOMException('Storage unavailable','QuotaExceededError');};});
-  await page.goto('/');await page.click('#hero-open-demo');
+  await page.goto('/panel/');await page.click('#hero-open-demo');
   await expect(page.locator('#showcase-status')).toContainText('storage is full or unavailable');
   await expect(page).toHaveURL(/\/$/);
 });
 
 test('brand typography, balanced logo spacing and page copy stay consistent',async({page})=>{
-  await page.goto('/');await page.evaluate(()=>document.fonts.ready);
+  await page.goto('/panel/');await page.evaluate(()=>document.fonts.ready);
   await expect(page.locator('.masthead .wordmark img')).toHaveAttribute('src',/five08-logo\.svg\?v=.+/);
   await expect(page.locator('#showcase-title')).toHaveCSS('font-family',/Chakra Petch/);
   await expect(page.locator('#showcase-title')).toHaveText('FIVE08');
   await expect(page.locator('.showcase-summary')).toHaveCount(0);
   const logo=await page.evaluate(async()=>{
-    const source=await(await fetch('/five08-logo.svg')).text();
+    const source=await(await fetch('/panel/five08-logo.svg')).text();
     const svg=new DOMParser().parseFromString(source,'image/svg+xml').documentElement;
     svg.setAttribute('style','position:fixed;top:-5000px;width:120px;height:40px');document.body.append(svg);
     const mark=svg.querySelector<SVGGraphicsElement>('#wordmark')!,box=mark.getBBox();
