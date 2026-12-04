@@ -62,7 +62,10 @@ for(const width of [1440,1100])test(`picker previews are legible and stable at $
   await page.setViewportSize({width,height:900});await page.goto('/panel/app/');
   if(await page.locator('.layout').evaluate(el=>el.classList.contains('left-closed')))await page.click('#open-left');
   const card=page.locator('[data-component="knob-medium"]');await card.scrollIntoViewIfNeeded();
-  const before=await card.boundingBox();await card.hover();
+  // The library may still be sliding open: measure once the card has stopped moving.
+  let before=await card.boundingBox();
+  await expect.poll(async()=>{const now=await card.boundingBox(),same=JSON.stringify(now)===JSON.stringify(before);before=now;return same;},{intervals:[150]}).toBe(true);
+  await card.hover();
   await expect(card.locator('.add-part svg')).toBeVisible();
   expect(await card.boundingBox()).toEqual(before);
   const failures=await page.locator('.part-card').evaluateAll(cards=>cards.flatMap(card=>{
