@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex" />
+    <title>Five08 Panel — 3D view</title>
+  </head>
+  <body>
+    <div class="embed-scene" id="scene"></div>
+    <div class="switcher embed-views" role="group" aria-label="Viewpoint">
+      <button data-view="iso" class="on" aria-pressed="true">3D</button><button data-view="front" aria-pressed="false">Front</button><button data-view="side" aria-pressed="false">Side</button><button data-view="rear" aria-pressed="false">Rear</button>
+    </div>
+    <script type="module" src="/src/embed.ts"></script>
+  </body>
+</html>
