@@ -4,6 +4,7 @@
   "outputDirectory": "dist",
   "redirects": [
     { "source": "/", "destination": "/panel/", "permanent": false },
+    { "source": "/app/", "destination": "/panel/app/", "permanent": true },
     { "source": "/app/:path*", "destination": "/panel/app/:path*", "permanent": true }
   ],
   "headers": [
