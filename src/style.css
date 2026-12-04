@@ -221,6 +221,7 @@ body { color:var(--ink); background:var(--surface); }
 .brand-mark::after { width:5px; height:5px; left:18px; top:11px; border-radius:50%; background:var(--orange); }
 .brand strong { font-size:16px; font-weight:750; letter-spacing:-.055em; }
 .brand small,.eyebrow { color:var(--muted-2); }
+.brand small b { color:var(--ink); font-weight:600; }
 .top-divider,.file-group { border-color:var(--line); }
 .project-name { color:var(--ink); }
 .project-name:hover,.project-name:focus { background:var(--surface-2); }

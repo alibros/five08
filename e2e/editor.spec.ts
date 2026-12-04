@@ -9,7 +9,7 @@ const watchConsole=(page:Page)=>{
 };
 
 const openTemplate=async(page:Page,template:string)=>{
-  await page.goto('/app/');
+  await page.goto('/panel/app/');
   await page.click('#new-project');
   await page.click(`[data-template="${template}"]`);
   await expect(page.locator('.panel-item').first()).toBeVisible();
@@ -212,7 +212,7 @@ test.describe('editor',()=>{
 test.describe('public page',()=>{
   test('renders the demo panel and hands it to the editor',async({page})=>{
     const errors=watchConsole(page);
-    await page.goto('/');
+    await page.goto('/panel/');
     await expect(page.locator('.panel-render')).toBeVisible();
     await expect(page.locator('#demo-caption')).toContainText('Preflight: clear');
     await page.click('[data-view="cutout"]');
@@ -227,7 +227,7 @@ test.describe('public page',()=>{
     // The frame used to sit behind everything, so the sticky header painted
     // over its top edge and left a stub at each end.
     const errors=watchConsole(page);
-    await page.goto('/');
+    await page.goto('/panel/');
     const geo=await page.evaluate(()=>{
       const frame=document.querySelector('.sheet-frame')!,head=document.querySelector('.masthead')!;
       return{
@@ -247,7 +247,7 @@ test.describe('public page',()=>{
     // stranded in the middle with no relationship to the sheet edge.
     const errors=watchConsole(page);
     await page.setViewportSize({width:2200,height:900});
-    await page.goto('/');
+    await page.goto('/panel/');
     const geo=await page.evaluate(()=>{
       const frame=document.querySelector('.sheet-frame')!.getBoundingClientRect();
       const head=document.querySelector('.masthead')!.getBoundingClientRect();
@@ -262,7 +262,7 @@ test.describe('public page',()=>{
   test('the example panel can be used, not just looked at',async({page})=>{
     const errors=watchConsole(page);
     await page.emulateMedia({reducedMotion:'reduce'});
-    await page.goto('/');
+    await page.goto('/panel/');
     const panel=page.locator('.panel-render');
     await expect(panel).toBeVisible();
     await panel.scrollIntoViewIfNeeded();
@@ -291,7 +291,7 @@ test.describe('public page',()=>{
   test('hovering a part dimensions it',async({page})=>{
     const errors=watchConsole(page);
     await page.emulateMedia({reducedMotion:'reduce'});
-    await page.goto('/');
+    await page.goto('/panel/');
     await page.evaluate(()=>document.fonts.ready);
     await page.locator('#demo-panel .panel-item[data-kind="knob"]').first().hover();
     const notes=page.locator('#hero-notes');
@@ -304,7 +304,7 @@ test.describe('public page',()=>{
 
   test('narrowing the panel makes preflight object, live',async({page})=>{
     const errors=watchConsole(page);
-    await page.goto('/');
+    await page.goto('/panel/');
     await expect(page.locator('#hp-value')).toHaveText('20 HP');
     await expect(page.locator('#demo-caption')).toContainText('Preflight: clear');
 
@@ -319,7 +319,7 @@ test.describe('public page',()=>{
   });
 
   test('the width control has ends',async({page})=>{
-    await page.goto('/');
+    await page.goto('/panel/');
     for(let n=0;n<20;n++)await page.click('#hp-down');
     await expect(page.locator('#hp-value')).toHaveText('6 HP');
     for(let n=0;n<20;n++)await page.click('#hp-up');

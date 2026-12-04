@@ -93,7 +93,7 @@ app.innerHTML=`<div class="skip-links">
 <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 
 document.querySelector<HTMLAnchorElement>('.brand')!.innerHTML=
-  `<img src="/five08-logo.svg?v=${__FIVE08_BRAND_REV__}" width="120" height="40" alt="FIVE08"><small>Eurorack panel designer</small>`;
+  `<img src="${import.meta.env.BASE_URL}five08-logo.svg?v=${__FIVE08_BRAND_REV__}" width="120" height="40" alt="FIVE08"><small>Eurorack <b>Panel</b> designer</small>`;
 document.querySelector('.library-tools')!.insertAdjacentHTML('beforeend',`<button class="tool-button assembly-library-button" id="open-assemblies">${icon('folder')} Assemblies</button>`);
 document.querySelector('#views')!.insertAdjacentHTML('afterend',`<button class="quiet inspection-button" id="inspect-3d" title="Inspect panel in 3D">${icon('dxf')}<span>3D</span></button>`);
 document.querySelector('#open-assemblies')!.addEventListener('click',openAssemblies);
@@ -1454,4 +1454,4 @@ rightOpen=window.innerWidth>1020;
 render();
 zoomFit();
 persist();
-if(new URLSearchParams(location.search).has('new')){window.history.replaceState(null,'','/app/');newProjectDialog();}
+if(new URLSearchParams(location.search).has('new')){window.history.replaceState(null,'',`${import.meta.env.BASE_URL}app/`);newProjectDialog();}

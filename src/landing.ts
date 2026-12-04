@@ -142,7 +142,7 @@ const CHECKS=[
 
 /* ---------- page ---------- */
 
-const wordmark=`<img src="/five08-logo.svg?v=${__FIVE08_BRAND_REV__}" width="120" height="40" alt="FIVE08">`;
+const wordmark=`<img src="${import.meta.env.BASE_URL}five08-logo.svg?v=${__FIVE08_BRAND_REV__}" width="120" height="40" alt="FIVE08">`;
 
 /* The zone marks a drawing sheet carries in its border: letters down the
    sides, numbers along the top and bottom, a centring tick on each edge. */
@@ -190,7 +190,7 @@ ${sheetFrame}
     <a href="https://github.com/alibros/five08" rel="noreferrer">Source</a>
   </nav>
   <button id="theme" class="ghost" aria-label="Switch theme">Theme</button>
-  <a class="button" href="/app/">Open the designer</a>
+  <a class="button" href="${import.meta.env.BASE_URL}app/">Open the designer</a>
 </header>
 
 <main id="main">
@@ -203,7 +203,7 @@ ${sheetFrame}
       <p class="standfirst">Set your width in HP. Place standard components in millimetres, compose the artwork, and check clearances before anything is cut.</p>
       <p class="terms">One editable design, from the front drawing to 3D inspection and physical-size exports.</p>
       <div class="lead-actions">
-        <a class="button" href="/app/">Open the designer</a>
+        <a class="button" href="${import.meta.env.BASE_URL}app/">Open the designer</a>
         <a class="quiet-link" href="#exports">Export formats</a>
       </div>
       <div class="width-control">
@@ -296,7 +296,7 @@ ${sheetFrame}
     <div class="band-body">
     <p>Nothing to install, nothing to sign up for. Missing a part you need? The library is a single file, and contributions are welcome.</p>
     <div class="lead-actions">
-      <a class="button" href="/app/">Open the designer</a>
+      <a class="button" href="${import.meta.env.BASE_URL}app/">Open the designer</a>
       <a class="quiet-link" href="https://github.com/alibros/five08" rel="noreferrer">Read the source</a>
     </div>
     </div>`,'closing')}
@@ -340,7 +340,7 @@ const panelHost=document.querySelector<HTMLDivElement>('#demo-panel')!;
 const rackHost=document.querySelector<HTMLDivElement>('#rack-scene')!;
 const openDemo=()=>{
   const id=newProjectId();
-  if(saveProject(id,{...project,name:'HALO (from the site)'}).ok){setActiveId(id);window.location.href='/app/';}
+  if(saveProject(id,{...project,name:'HALO (from the site)'}).ok){setActiveId(id);window.location.href=`${import.meta.env.BASE_URL}app/`;}
   else{
     document.querySelector('#demo-caption')!.textContent='Browser storage is full or unavailable. Free some space before opening this example.';
     const status=document.querySelector('#showcase-status')!;

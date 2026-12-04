@@ -17,7 +17,7 @@ async function checkCableConnections(page:Page){
 for(const width of [1440,390])test(`rack hardware and cables remain visible and connected at ${width}px`,async({page})=>{
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
   await page.setViewportSize({width,height:900});
-  await page.goto('/');
+  await page.goto('/panel/');
   const rack=page.locator('.rack-scene');
   await rack.scrollIntoViewIfNeeded();
   await expect(rack.locator('.patch-plug')).toHaveCount(6);
@@ -59,7 +59,7 @@ for(const width of [1440,390])test(`rack hardware and cables remain visible and 
 });
 
 test('patch leads follow the demo reflow without scaling jack hardware',async({page})=>{
-  await page.goto('/');
+  await page.goto('/panel/');
   const rack=page.locator('.rack-scene'),before=await rack.getAttribute('viewBox');
   for(let n=0;n<14;n++)await page.click('#hp-down');
   await expect(page.locator('#hp-value')).toHaveText('6 HP');

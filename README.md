@@ -1,9 +1,9 @@
-# Five08
+# Five08 Panel
 
 [![CI](https://github.com/alibros/five08/actions/workflows/ci.yml/badge.svg)](https://github.com/alibros/five08/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-171816.svg)](LICENSE)
 
-Five08 is a free, open-source layout tool for Eurorack front panels. Set the width in HP, place parts in millimetres, check the spacing, and export the files a fabricator — or your own drill press — needs.
+Five08 Panel is a free, open-source layout tool for Eurorack front panels. It is one of the Five08 Eurorack tools, served at `/panel/` beside [Five08 Case](https://github.com/alibros/five08-case) at `/case/`; this repo's `src/tokens.css` is the source of the family's look (see [DESIGN.md](DESIGN.md)). Set the width in HP, place parts in millimetres, check the spacing, and export the files a fabricator — or your own drill press — needs.
 
 It runs entirely in the browser. There is no account, no server, and no upload. Projects live in browser storage until you export them, and the app works offline once it has been opened.
 
@@ -57,7 +57,7 @@ npm install
 npm run dev
 ```
 
-Vite prints the local URL. The public page is at `/`; the designer is at `/app/`.
+Vite prints the local URL. The public page is at `/panel/`; the designer is at `/panel/app/`.
 
 The homepage uses an editable 20 HP example panel. Its live 3D, flat panel and rack views share `src/demo.ts`; **Edit this panel** creates a new project without replacing existing work. Hardware retains catalogue dimensions when the example is narrowed. `public/halo-showcase.webp` is a lightweight render of that same model for first paint and browsers without WebGL.
 
@@ -114,7 +114,7 @@ npm run build
 npm run test:e2e      # the built app in a real browser (needs: npx playwright install chromium)
 ```
 
-The production build is written to `dist/`. The repository uses a Vite multi-page build:
+The production build is written to `dist/panel/`, with `/panel/` as its base path, so the same build works on its own and behind the Five08 site (which forwards `/panel/*` to this project's Vercel deployment; `vercel.json` sends `/` to `/panel/` and old `/app/` links to `/panel/app/`). The offline worker is registered at `/panel/sw.js` with scope `/panel/`, and retires the worker older versions registered for the whole site. The repository uses a Vite multi-page build:
 
 - `index.html` — public page
 - `app/index.html` — designer

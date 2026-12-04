@@ -7,13 +7,13 @@ import type {createInspection,InspectionView} from './inspect3d';
 export function heroMarkup(){
   return`<section class="showcase" id="showcase" aria-labelledby="showcase-title">
     <div class="showcase-scene" id="showcase-scene"></div>
-    <img class="showcase-poster" src="/halo-showcase.webp?v=${__FIVE08_REV__}" width="1000" height="1200" alt="Example Eurorack panel designed in Five08" fetchpriority="high">
+    <img class="showcase-poster" src="${import.meta.env.BASE_URL}halo-showcase.webp?v=${__FIVE08_REV__}" width="1000" height="1200" alt="Example Eurorack panel designed in Five08" fetchpriority="high">
     <div class="showcase-copy">
       <span class="showcase-category">EURORACK PANEL DESIGNER</span>
       <h1 id="showcase-title">FIVE08</h1>
       <p class="showcase-pitch">1 HP = <strong>5.08 mm</strong></p>
       <p class="showcase-description">Real dimensions. Detailed 3D. Artwork and machining files, from one panel design.</p>
-      <div class="showcase-actions"><a class="button" href="/app/">Open the designer</a><button class="quiet-link" id="hero-open-demo">Edit this panel</button></div>
+      <div class="showcase-actions"><a class="button" href="${import.meta.env.BASE_URL}app/">Open the designer</a><button class="quiet-link" id="hero-open-demo">Edit this panel</button></div>
       <p class="showcase-license" id="showcase-status" role="status">Open source · No account · Local-first</p>
     </div>
     <div class="showcase-foot">
@@ -95,7 +95,7 @@ export function studioMarkup(){
     ['06','Local projects','Yours to keep','Autosaved projects, undo history and editable JSON backups. No account or server-side project storage.'],
   ];
   return`<section class="studio-overview" id="studio" aria-labelledby="studio-heading">
-    <header><span class="section-no">THE STUDIO</span><h2 id="studio-heading">A panel, from every angle.</h2><a class="quiet-link" href="/app/">Open the designer</a></header>
+    <header><span class="section-no">THE STUDIO</span><h2 id="studio-heading">A panel, from every angle.</h2><a class="quiet-link" href="${import.meta.env.BASE_URL}app/">Open the designer</a></header>
     <div class="studio-capabilities">${tools.map(([n,title,value,description])=>`<article><span class="capability-no">${n}</span><h3>${esc(title)}</h3><strong>${esc(value)}</strong><p>${esc(description)}</p></article>`).join('')}</div>
     <p class="studio-accuracy">Hardware footprints stay catalogue-sized. Front details are illustrative; manufacturer drawings remain the authority for fabrication.</p>
   </section>`;

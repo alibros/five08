@@ -14,7 +14,7 @@ function fixture(){
 }
 
 async function open(page:Page){
-  await page.setViewportSize({width:1440,height:1000});await page.goto('/app/');
+  await page.setViewportSize({width:1440,height:1000});await page.goto('/panel/app/');
   await page.locator('#file-input').setInputFiles({name:'rear.panel.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture()))});
   await expect(page.locator('#project-name')).toHaveValue('Asymmetric rear');await page.click('#zoom-fit');
 }
@@ -80,7 +80,7 @@ test('rear dragging, arrows, selection and drop use the displayed orientation',a
 });
 
 test('landing rear preview mirrors the same geometry without front legends',async({page})=>{
-  await page.goto('/');
+  await page.goto('/panel/');
   const before=await page.locator('.panel-drawing').getAttribute('transform');expect(before).toBe('');
   await page.click('[data-view="rear"]');
   await expect(page.locator('.panel-drawing')).toHaveAttribute('transform',/translate\(.+\) scale\(-1 1\)/);
